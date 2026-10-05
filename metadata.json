@@ -1,0 +1,6 @@
+{
+  "name": "Ruby's Heart Foundation",
+  "description": "Official website of Ruby's Heart Foundation — Compassion • Care • Impact. Empowering communities through healthcare support, educational opportunities, and compassionate relief.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

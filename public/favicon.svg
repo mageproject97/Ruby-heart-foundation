@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <path d="M50 82C48 80 20 60 18 36C16 17 32 10 44 18C47 20 49 23 50 26C51 23 53 20 56 18C68 10 84 17 82 36C80 60 52 80 50 82Z" stroke="#6B1425" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- Cradling hand within heart -->
+  <path d="M48 65C45 61 46 54 48 48C49 44 52 42 54 45C55 47 55 52 54 56C56 50 59 47 62 49C63 51 63 55 60 60C62 56 66 54 67 57C68 60 65 65 62 68C58 72 52 74 48 76C44 78 40 76 38 72C36 67 39 63 43 62" stroke="#6B1425" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="#6B1425"/>
+</svg>

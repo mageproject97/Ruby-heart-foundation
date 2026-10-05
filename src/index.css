@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-ruby: #6B1425;
+    --color-wine: #4A0E1A;
+    --color-rose: #B5485D;
+    --color-cream: #FBF1E6;
+    --color-ivory: #FFF9F2;
+    --color-charcoal: #3A2A2D;
+    --color-gold-blush: #E8C9B8;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--color-cream);
+    color: var(--color-charcoal);
+  }
+
+  h1, h2, h3, h4, .font-serif {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+}
+
+@keyframes gentle-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes float-heart {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(-18px) rotate(4deg);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 0.7;
+  }
+}
+
+@keyframes float-heart-delayed {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-24px) rotate(-5deg);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 0.6;
+  }
+}
+
+@keyframes heartbeat {
+  0% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.15);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.2);
+  }
+  70% {
+    transform: scale(1);
+  }
+}
+
+.animate-heartbeat {
+  animation: heartbeat 1.8s infinite ease-in-out;
+}
+
+.animate-float-slow {
+  animation: float-heart 6s infinite ease-in-out;
+}
+
+.animate-float-delayed {
+  animation: float-heart-delayed 8s infinite ease-in-out 1.5s;
+}
+
+/* Crisp logo rendering with 100% transparent blend on light backgrounds */
+.logo-blend-multiply {
+  mix-blend-mode: multiply;
+}
+
+/* Recolor filter for rendering dark burgundy logo artwork as pure cream / ivory on dark sections */
+.logo-filter-to-cream {
+  filter: brightness(0) saturate(100%) invert(97%) sepia(8%) saturate(600%) hue-rotate(330deg) brightness(102%) contrast(97%);
+}
+
+.logo-filter-to-white {
+  filter: brightness(0) invert(1);
+}

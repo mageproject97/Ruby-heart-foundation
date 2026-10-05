@@ -17,6 +17,7 @@ import StatCounter from '../components/StatCounter';
 import TestimonialSlider from '../components/TestimonialSlider';
 import { PageId } from '../components/Navbar';
 import { IMAGES } from '../assets/imageAssets';
+import { useBlog } from '../context/BlogContext';
 
 interface HomePageProps {
   onNavigate: (page: PageId) => void;
@@ -27,6 +28,8 @@ export const HomePage: React.FC<HomePageProps> = ({
   onNavigate,
   onOpenDonateModal,
 }) => {
+  const { posts } = useBlog();
+  const latestPosts = posts.slice(0, 3);
   const programsPreview = [
     {
       icon: Stethoscope,
@@ -323,6 +326,87 @@ export const HomePage: React.FC<HomePageProps> = ({
 
           <div className="mt-12">
             <TestimonialSlider />
+          </div>
+        </div>
+      </section>
+
+      {/* ────────────────────────────────────────────────────────
+          LATEST STORIES & FIELD REPORTS SECTION
+      ──────────────────────────────────────────────────────── */}
+      <section className="py-20 sm:py-24 bg-[#FFF9F2] border-t border-[#6B1425]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+              <span className="text-xs font-semibold tracking-[0.25em] uppercase text-[#B5485D] block mb-2">
+                Field Reports & Updates
+              </span>
+              <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-[#6B1425]">
+                Stories From the Heart of Our Missions
+              </h2>
+            </div>
+            <button
+              onClick={() => onNavigate('blog')}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#6B1425] hover:text-[#B5485D] group transition-colors"
+            >
+              <span>Explore All Stories & Reports</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {latestPosts.map((post) => (
+              <article
+                key={post.id}
+                onClick={() => onNavigate('blog')}
+                className="bg-[#FBF1E6] rounded-3xl overflow-hidden border border-[#6B1425]/15 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between cursor-pointer group"
+              >
+                <div>
+                  <div className="relative h-48 sm:h-52 overflow-hidden bg-stone-100">
+                    <img
+                      src={post.imageUrl}
+                      alt={post.title}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      referrerPolicy="no-referrer"
+                    />
+                    <div className="absolute top-3 left-3 bg-[#6B1425]/90 backdrop-blur-sm px-2.5 py-0.5 rounded-full text-[10px] font-semibold text-[#FFF9F2]">
+                      {post.category}
+                    </div>
+                  </div>
+                  <div className="p-6 space-y-2.5">
+                    <div className="text-[11px] text-[#3A2A2D]/60 font-medium">
+                      {post.publishedAt} · {post.readTimeMinutes} min read
+                    </div>
+                    <h3 className="font-serif text-xl font-bold text-[#6B1425] group-hover:text-[#4A0E1A] transition-colors line-clamp-2">
+                      {post.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#3A2A2D]/75 leading-relaxed line-clamp-3">
+                      {post.excerpt}
+                    </p>
+                  </div>
+                </div>
+                <div className="p-6 pt-0">
+                  <div className="pt-3 border-t border-[#6B1425]/10 flex items-center justify-between text-xs">
+                    <span className="font-semibold text-[#6B1425] truncate max-w-[140px]">
+                      {post.authorName}
+                    </span>
+                    <span className="font-semibold text-[#6B1425] group-hover:text-[#B5485D] inline-flex items-center gap-1">
+                      <span>Read Story</span>
+                      <span>→</span>
+                    </span>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="text-center mt-12">
+            <button
+              onClick={() => onNavigate('blog')}
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#6B1425] text-[#FFF9F2] font-semibold text-sm hover:bg-[#4A0E1A] transition-colors shadow-md"
+            >
+              <span>View Full Blog & Share a Story</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
           </div>
         </div>
       </section>

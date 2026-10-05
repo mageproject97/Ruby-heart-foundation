@@ -117,6 +117,14 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <button
+                  onClick={() => handleNav('blog')}
+                  className="text-[#FBF1E6]/75 hover:text-[#FFF9F2] hover:translate-x-1 transition-all"
+                >
+                  Stories & Field Blog
+                </button>
+              </li>
+              <li>
+                <button
                   onClick={() => handleNav('involved')}
                   className="text-[#FBF1E6]/75 hover:text-[#FFF9F2] hover:translate-x-1 transition-all"
                 >

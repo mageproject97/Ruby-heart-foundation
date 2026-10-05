@@ -12,7 +12,9 @@ import FloatingActions from './components/FloatingActions';
 import DonationModal from './components/DonationModal';
 import HomePage from './pages/HomePage';
 import AboutProgramsPage from './pages/AboutProgramsPage';
+import BlogPage from './pages/BlogPage';
 import GetInvolvedPage from './pages/GetInvolvedPage';
+import { BlogProvider } from './context/BlogContext';
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<PageId>('home');
@@ -24,81 +26,98 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FBF1E6] text-[#3A2A2D]">
-      {/* Initial 1.5s Loading screen with heartbeat pulse */}
-      <LoadingScreen />
+    <BlogProvider>
+      <div className="min-h-screen flex flex-col bg-[#FBF1E6] text-[#3A2A2D]">
+        {/* Initial 1.5s Loading screen with heartbeat pulse */}
+        <LoadingScreen />
 
-      {/* Sticky Navbar with scroll shadow and transparent logo */}
-      <Navbar
-        currentPage={currentPage}
-        onNavigate={handleNavigate}
-        onOpenDonateModal={() => setIsDonateModalOpen(true)}
-      />
+        {/* Sticky Navbar with scroll shadow and transparent logo */}
+        <Navbar
+          currentPage={currentPage}
+          onNavigate={handleNavigate}
+          onOpenDonateModal={() => setIsDonateModalOpen(true)}
+        />
 
-      {/* Main Content with smooth page transition */}
-      <main className="flex-1">
-        <AnimatePresence mode="wait">
-          {currentPage === 'home' && (
-            <motion.div
-              key="home"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.35, ease: 'easeInOut' }}
-            >
-              <HomePage
-                onNavigate={handleNavigate}
-                onOpenDonateModal={() => setIsDonateModalOpen(true)}
-              />
-            </motion.div>
-          )}
+        {/* Main Content with smooth page transition */}
+        <main className="flex-1">
+          <AnimatePresence mode="wait">
+            {currentPage === 'home' && (
+              <motion.div
+                key="home"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.35, ease: 'easeInOut' }}
+              >
+                <HomePage
+                  onNavigate={handleNavigate}
+                  onOpenDonateModal={() => setIsDonateModalOpen(true)}
+                />
+              </motion.div>
+            )}
 
-          {currentPage === 'about' && (
-            <motion.div
-              key="about"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.35, ease: 'easeInOut' }}
-            >
-              <AboutProgramsPage
-                onNavigate={handleNavigate}
-                onOpenDonateModal={() => setIsDonateModalOpen(true)}
-              />
-            </motion.div>
-          )}
+            {currentPage === 'about' && (
+              <motion.div
+                key="about"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.35, ease: 'easeInOut' }}
+              >
+                <AboutProgramsPage
+                  onNavigate={handleNavigate}
+                  onOpenDonateModal={() => setIsDonateModalOpen(true)}
+                />
+              </motion.div>
+            )}
 
-          {currentPage === 'involved' && (
-            <motion.div
-              key="involved"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.35, ease: 'easeInOut' }}
-            >
-              <GetInvolvedPage
-                onNavigate={handleNavigate}
-                onOpenDonateModal={() => setIsDonateModalOpen(true)}
-              />
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </main>
+            {currentPage === 'blog' && (
+              <motion.div
+                key="blog"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.35, ease: 'easeInOut' }}
+              >
+                <BlogPage
+                  onNavigate={handleNavigate}
+                  onOpenDonateModal={() => setIsDonateModalOpen(true)}
+                />
+              </motion.div>
+            )}
 
-      {/* Footer with deep wine background, cream logo, and newsletter */}
-      <Footer
-        onNavigate={handleNavigate}
-        onOpenDonateModal={() => setIsDonateModalOpen(true)}
-      />
+            {currentPage === 'involved' && (
+              <motion.div
+                key="involved"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.35, ease: 'easeInOut' }}
+              >
+                <GetInvolvedPage
+                  onNavigate={handleNavigate}
+                  onOpenDonateModal={() => setIsDonateModalOpen(true)}
+                />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </main>
 
-      {/* Floating Actions: Back to top + WhatsApp Inquiry button */}
-      <FloatingActions />
+        {/* Footer with deep wine background, cream logo, and newsletter */}
+        <Footer
+          onNavigate={handleNavigate}
+          onOpenDonateModal={() => setIsDonateModalOpen(true)}
+        />
 
-      {/* Global Donation Modal */}
-      <DonationModal
-        isOpen={isDonateModalOpen}
-        onClose={() => setIsDonateModalOpen(false)}
-      />
-    </div>
+        {/* Floating Actions: Back to top + WhatsApp Inquiry button */}
+        <FloatingActions />
+
+        {/* Global Donation Modal */}
+        <DonationModal
+          isOpen={isDonateModalOpen}
+          onClose={() => setIsDonateModalOpen(false)}
+        />
+      </div>
+    </BlogProvider>
   );
 }

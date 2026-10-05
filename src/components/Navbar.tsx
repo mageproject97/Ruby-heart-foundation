@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Menu, X, Heart, Sparkles } from 'lucide-react';
 import RubyLogo from './RubyLogo';
 
-export type PageId = 'home' | 'about' | 'involved';
+export type PageId = 'home' | 'about' | 'blog' | 'involved';
 
 interface NavbarProps {
   currentPage: PageId;
@@ -35,6 +35,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const navLinks: { id: PageId; label: string }[] = [
     { id: 'home', label: 'Home' },
     { id: 'about', label: 'About & Programs' },
+    { id: 'blog', label: 'Stories & Blog' },
     { id: 'involved', label: 'Get Involved' },
   ];
 
